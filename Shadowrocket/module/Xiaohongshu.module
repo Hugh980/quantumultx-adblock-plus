@@ -1,6 +1,14 @@
 #!name=第一类APP去广告合集(12组)
 #!desc=转换自本包QuantumultX版, jsonjq类规则Shadowrocket支持有限, 失效请用原厂模块(见SOURCES.md)
 
+[Rule]
+# 小红书域名分流, 转换自 FirstClassAdBlock.list
+DOMAIN,ads-img-qc.xhscdn.com,REJECT
+DOMAIN,ads-img-al.xhscdn.com,REJECT
+DOMAIN,ads-video-al.xhscdn.com,REJECT
+DOMAIN,ads-video-qc.xhscdn.com,REJECT
+DOMAIN,t-ads.xiaohongshu.com,REJECT
+
 [URL Rewrite]
 # 小红书
 # 惊喜弹窗

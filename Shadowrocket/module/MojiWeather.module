@@ -1,6 +1,10 @@
 #!name=第一类APP去广告合集(12组)
 #!desc=转换自本包QuantumultX版, jsonjq类规则Shadowrocket支持有限, 失效请用原厂模块(见SOURCES.md)
 
+[Rule]
+# 墨迹天气域名分流, 转换自 FirstClassAdBlock.list
+DOMAIN-SUFFIX,adlaunch.moji.com,REJECT
+
 [URL Rewrite]
 # 墨迹天气
 # > 我的页面@ddgksf2013

@@ -77,3 +77,11 @@ Loon / Surge / Shadowrocket：分别导入 `Loon/Plugin/FirstClassAdBlock.plugin
 番茄 raw 订阅示例：
 - 重写：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/QuantumultX/rewrite/FanQieNovel.qxrewrite`
 - 分流：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/QuantumultX/rules/FanQieNovel.list`
+
+## Shadowrocket 用户说明（2026-11-28 补充）
+
+- Shadowrocket **不要**导入 QuantumultX 的 `AllInOne_FirstClass.qxrewrite` 和 `FirstClassAdBlock.list`，那是 QX 语法。
+- Shadowrocket 只加模块：`Shadowrocket/module/FirstClassAdBlock.module`（合集，一个链接即可）。该模块已包含 [Rule]（由 FirstClassAdBlock.list 转换的 93 条域名拦截）+ [URL Rewrite] + [Script] + [MITM] 四段，对应第一类 12 组 APP 的全部规则。
+- raw 链接：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/Shadowrocket/module/FirstClassAdBlock.module`
+- 番茄小说另加 `Shadowrocket/module/FanQieNovel.module`（同样是 Rule+Rewrite+MITM 一体）。
+- 注意：QX 专属的 jsonjq 规则（如闲鱼信息流过滤）在模块里被注释为未转换，Shadowrocket 下闲鱼只有开屏等 reject 规则生效，信息流过滤无效，属已知限制。
