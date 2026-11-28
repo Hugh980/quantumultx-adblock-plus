@@ -110,3 +110,14 @@ HOST-SUFFIX,adlaunch.moji.com,REJECT
 
 # 扫描全能王 — 降级尝试, 未验证: 仅拦截已知广告图片/统计类子域猜测会误伤, 故默认注释, 需要时自行去掉 #
 #HOST-SUFFIX,ad.intsig.net,REJECT
+
+# 喜马拉雅开屏 (2026-11-28补, fmz200)
+HOST,adsehera.ximalaya.com,REJECT
+HOST,adse.wsa.ximalaya.com,REJECT
+HOST,adbehavior.wsa.ximalaya.com,REJECT
+HOST-SUFFIX,ad.ximalaya.com,REJECT
+HOST-SUFFIX,adse.ximalaya.com,REJECT
+HOST-SUFFIX,adse-v2.ximalaya.com,REJECT
+HOST-SUFFIX,adbehavior.ximalaya.com,REJECT
+HOST-SUFFIX,location.ximalaya.com,REJECT
+HOST-SUFFIX,xdcs-collector.ximalaya.com,REJECT

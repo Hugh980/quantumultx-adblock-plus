@@ -85,3 +85,6 @@ Loon / Surge / Shadowrocket：分别导入 `Loon/Plugin/FirstClassAdBlock.plugin
 - raw 链接：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/Shadowrocket/module/FirstClassAdBlock.module`
 - 番茄小说另加 `Shadowrocket/module/FanQieNovel.module`（同样是 Rule+Rewrite+MITM 一体）。
 - 注意：QX 专属的 jsonjq 规则（如闲鱼信息流过滤）在模块里被注释为未转换，Shadowrocket 下闲鱼只有开屏等 reject 规则生效，信息流过滤无效，属已知限制。
+
+## 修复记录
+- 2026-11-28 喜马拉雅开屏：实测仍有开屏（携程广告）。原因：原 ddg 规则只有 MITM 后才触发的 URL Rewrite，且开屏素材会被 APP 预缓存。已给 Shadowrocket 合集/喜马拉雅单模块和 QX 分流 list 补上 fmz200（2026-11-11 版）的域名级拦截：adse/adse-v2/ad/adbehavior/location.ximalaya.com 等，不依赖 MITM。**用户侧必须清喜马拉雅缓存或卸载重装**，否则已缓存的开屏还会播完本轮。

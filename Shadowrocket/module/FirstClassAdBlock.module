@@ -2,6 +2,16 @@
 #!desc=转换自本包QuantumultX版, jsonjq类规则Shadowrocket支持有限, 失效请用原厂模块(见SOURCES.md)
 
 [Rule]
+# 喜马拉雅开屏广告域名 (2026-11-28补, 源fmz200 Ximalaya.snippet 2026-11-11版, 域名级拦截不依赖MITM)
+DOMAIN,adsehera.ximalaya.com,REJECT
+DOMAIN,adse.wsa.ximalaya.com,REJECT
+DOMAIN,adbehavior.wsa.ximalaya.com,REJECT
+DOMAIN-SUFFIX,ad.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adse-v2.ximalaya.com,REJECT
+DOMAIN-SUFFIX,adbehavior.ximalaya.com,REJECT
+DOMAIN-SUFFIX,location.ximalaya.com,REJECT
+DOMAIN-SUFFIX,xdcs-collector.ximalaya.com,REJECT
 # 由 QuantumultX/rules/FirstClassAdBlock.list 转换 (HOST->DOMAIN), 与重写/脚本段同属第一类12组
 DOMAIN,ads-img-qc.xhscdn.com,REJECT
 DOMAIN,ads-img-al.xhscdn.com,REJECT
