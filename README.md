@@ -62,3 +62,18 @@ Loon / Surge / Shadowrocket：分别导入 `Loon/Plugin/FirstClassAdBlock.plugin
 - QuantumultX：重写订阅列表里关掉对应 `<App>` 那一条；用 AllInOne 时，把对应 `# ===== APP =====` 段落整段注释（行首加 `#`）或删除，并从 `[mitm] hostname` 删掉该 APP 主机名。
 - 分流：在 `FirstClassAdBlock.list` 中注释对应 APP 段落。
 - Loon/Surge/Shadowrocket：停用对应单 APP 插件/模块即可（这也是推荐按单文件导入的原因）。
+
+## 原项目成熟单项（2026-11-28 第二批搬入）
+
+以下 4 项来自原 zqzess 项目已有的成熟单项，单独成文件，**不并入 AllInOne_FirstClass**，按需订阅：
+
+| APP | QuantumultX | 其他客户端 | 说明 |
+|---|---|---|---|
+| 番茄小说/番茄听书 | `QuantumultX/rewrite/FanQieNovel.qxrewrite` + `QuantumultX/rules/FanQieNovel.list`（必须配合） | Loon `FanQieNovel.plugin` / Surge `FanQieNovel.sgmodule` / Shadowrocket `FanQieNovel.module`（只需模块一个） | 原项目 v3.0；QX 只加分流或只加重写都无效 |
+| 哔哩哔哩 | `QuantumultX/rewrite/Bilibili.qxrewrite` | Loon `Bilibili.plugin` / Surge `Bilibili.sgmodule` | blackmatrix7 bilibili_plus.js：开屏/推荐/追番/直播/动态/我的；文件前 3 条是 NobyDa 番剧地区切换与 1080P+，非去广告，不需要可删 |
+| 知乎 | `QuantumultX/rewrite/Zhihu.qxrewrite`（由原 Loon 版转换） | Loon `Zhihu.plugin` / Surge `Zhihu.sgmodule`（含完整分流，优先用原版） | blackmatrix7 zhihu.js：信息流/回答/评论/热榜去广告；QX 版只有重写段，分流域名见文件头注释 |
+| 微博 | `QuantumultX/rewrite/Weibo.qxrewrite` | 原项目无独立 Loon/Surge 微博模块（在 MyRewrite/MyAdBlock 大杂烩内） | yichahucha 脚本（开屏+信息流），多年未更新，新版微博可能部分失效 |
+
+番茄 raw 订阅示例：
+- 重写：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/QuantumultX/rewrite/FanQieNovel.qxrewrite`
+- 分流：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/QuantumultX/rules/FanQieNovel.list`

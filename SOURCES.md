@@ -73,3 +73,12 @@
 
 ## 底座规范来源
 - 目录结构仿 https://github.com/zqzess/rule_for_quantumultX （QuantumultX/rewrite、snippet、rules + Loon/Plugin、Surge/Module、Shadowrocket/module），参考了其 FanQieNovel.qxrewrite 的单 APP 文件格式。
+
+## 第二批（2026-11-28）：原项目成熟单项
+
+| 文件 | 原始来源 |
+|---|---|
+| FanQieNovel.qxrewrite / .list / .snippet / .plugin / .sgmodule / .module | https://github.com/zqzess/rule_for_quantumultX 对应目录同名文件 |
+| Bilibili.qxrewrite / Bilibili.plugin / Bilibili.sgmodule | 同上（bilibili.qxrewrite / bilibili.plugin / bilibili.sgmodule） |
+| Zhihu.plugin / Zhihu.sgmodule | 同上（zhihu.plugin / zhihu.sgmodule）；Zhihu.qxrewrite 为其 Loon 版 [URL Rewrite]+[Script] 段的机械转换 |
+| Weibo.qxrewrite | 同上 MyAdBlock.qxrewrite 微博段摘录（脚本源 yichahucha/surge） |
