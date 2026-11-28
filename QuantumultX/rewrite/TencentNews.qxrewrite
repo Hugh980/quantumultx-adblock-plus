@@ -1,0 +1,12 @@
+# 腾讯新闻/QQ浏览器 去广告/净化 — FirstClass增量包 (基于 zqzess/rule_for_quantumultX 规范)
+# 来源: app2smile/rules module/qqnews.conf + js/qq-news.js; fmz200/wool_scripts QuantumultX/rewrite/split/partT/TencentNews.snippet; fmz200/wool_scripts QuantumultX/rewrite/split/partQ/QQBrowser.snippet
+# 说明: 腾讯新闻:开屏(需全新安装/清缓存)+新闻列表广告，源app2smile；QQ浏览器:fmz仅1条规则(us.l.qq.com exapp)
+# 抓取/整理日期: 2026-11-28
+
+# 腾讯新闻App去广告
+# 仓库地址 https://github.com/app2smile/rules
+# 开屏广告(须全新应用),新闻列表(要闻/财经等),xx旅游列表等广告去除
+^https:\/\/(news\.ssp\.qq\.com\/app|r\.inews\.qq\.com\/(get(QQNewsUnreadList|TagFeedList)|gw\/page\/(channel_feed|event_detail)|news_feed\/hot_module_list)) url script-response-body https://raw.githubusercontent.com/app2smile/rules/master/js/qq-news.js
+^https?:\/\/us\.l\.qq\.com\/exapp\?spsa=\d url reject
+
+hostname = news.ssp.qq.com, r.inews.qq.com, us.l.qq.com

@@ -1,0 +1,8 @@
+# 夸克/UC 去广告/净化 — FirstClass增量包 (基于 zqzess/rule_for_quantumultX 规范)
+# 来源: fmz200/wool_scripts QuantumultX/rewrite/split/partK/Quark.snippet; fmz200/wool_scripts QuantumultX/rewrite/split/partU/UCBrowser.snippet
+# 说明: 夸克仅1条脚本规则(open-cms)；UC浏览器在fmz源中只有域名分流、无重写规则，见rules文件
+# 抓取/整理日期: 2026-11-28
+
+^https?:\/\/open-cms-api\.(uc|quark)\.cn\/open-cms url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/quark.js
+
+hostname = open-cms-api.uc.cn, open-cms-api.quark.cn

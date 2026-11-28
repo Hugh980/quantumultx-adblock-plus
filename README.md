@@ -1,0 +1,64 @@
+# QuantumultX 第一类 APP 广告规则增量包 (FirstClass)
+
+基于 [zqzess/rule_for_quantumultX](https://github.com/zqzess/rule_for_quantumultX) 的目录规范制作的增量包，覆盖第一类 12 组 APP。所有生效规则均来自现行维护的开源仓库，逐条来源见 `SOURCES.md`，校验记录见 `VERIFY.md`。整理日期：2026-11-28。
+
+> 重要：没有可靠开源脚本来源的 APP 已降级处理并明确标注（扫描全能王、微信读书、WPS），没有编造接口。详见效果表。
+
+## 目录
+
+```
+QuantumultX/rewrite/<App>.qxrewrite   每 APP 一个文件
+QuantumultX/rewrite/AllInOne_FirstClass.qxrewrite  合并版（与单文件二选一）
+QuantumultX/snippet/                  同名 snippet（内容与 qxrewrite 相同，供 snippet 导入方式）
+QuantumultX/rules/FirstClassAdBlock.list  域名分流补充（REJECT）
+Loon/Plugin/  Surge/Module/  Shadowrocket/module/  合集 + 单 APP 转换版（见下方说明）
+README.md / SOURCES.md / VERIFY.md
+```
+
+## QuantumultX 导入步骤
+
+方式 A（推荐，单 APP 可控）：
+1. 把 `QuantumultX/rewrite/` 下需要的 `<App>.qxrewrite` 文件内容作为重写订阅添加：QuantumultX → 设置 → 重写 → 添加远程重写，填该文件的 raw 链接（把本包推到你自己的 GitHub/Gist 后）或直接把文件内容粘贴到本地重写。
+2. 分流：设置 → 分流 → 添加远程分流，导入 `QuantumultX/rules/FirstClassAdBlock.list`，策略选 `reject`。
+3. MITM：设置 → MITM → 生成证书并信任；把每个 qxrewrite 文件末尾 `hostname = ...` 的主机名合并进你的 `[mitm] hostname`（用合并版时直接用 AllInOne 文件末尾那一行，共 39 个）。
+4. 打开 MITM 开关和重写开关。
+5. **清缓存**：多数 APP（闲鱼、菜鸟、腾讯新闻开屏）需清除 APP 缓存，墨鱼源甚至要求卸载重装后首次打开前就挂好规则，否则开屏已缓存、看不到效果。
+
+方式 B（省事）：只导入 `AllInOne_FirstClass.qxrewrite` 一个文件 + 上面的分流 list。**不要**同时启用 AllInOne 和单 APP 文件，会重复匹配。
+
+Loon / Surge / Shadowrocket：分别导入 `Loon/Plugin/FirstClassAdBlock.plugin`、`Surge/Module/FirstClassAdBlock.sgmodule`、`Shadowrocket/module/FirstClassAdBlock.module`，或按 APP 导入同目录单文件。注意：这三份是**由 QuantumultX 版机械转换**的，QuantumultX 专属的 `jsonjq-response-body` 等语法在其他客户端兼容有限；转换版失效时，请优先使用 SOURCES.md 中原厂对应模块（fmz200 和 ddgksf2013 均提供各客户端原生版本）。
+
+## 每 APP 效果表
+
+| APP | 文件 | 开屏 | 信息流/首页 | 弹窗 | 来源 | 风险/备注 |
+|---|---|---|---|---|---|---|
+| 小红书 | Xiaohongshu | ✅ 脚本 splash_config | ✅ homefeed/videofeed 脚本 + guide reject | ✅ 惊喜盒子 reject | fmz200 | 脚本同时去图片/视频水印；评论区两条为源作者标注的实验功能；开 MITM 后如出现笔记加载异常先关此文件排查 |
+| 闲鱼 | Xianyu | ✅ splash reject-200 | ✅ 首页信息流 jsonjq 过滤 | — | ddgksf2013 (Goofish) | 源要求先卸载重装；jsonjq 会裁剪首页 sections，只保留商品类，推荐流变化属预期 |
+| 夸克 | Quark | △ 仅 open-cms 一条脚本 | △ 同左 | — | fmz200 | 夸克规则本身就薄，不要期待全量净化 |
+| UC浏览器 | (在 rules 里) | △ 域名分流 | △ 域名分流 | — | fmz200 | 无重写规则，只有 FirstClassAdBlock.list 中的 UC 域名段 |
+| WPS Office | WPS | ❌ 无 | △ feeds_ad 图片 reject-200 | △ 广告统计 reject | fmz200 | **降级**：源仅 2 条；网传 WPS 脚本均为会员解锁、非去广告，未收录 |
+| 喜马拉雅 | Ximalaya | ✅ adse/adbehavior reject | ✅ 首页横幅/动态脚本 | ✅ gif 弹窗 reject | ddgksf2013 | ddg 版用 `*.xima*.*` 通配 hostname，范围较宽；异常时可改用 fmz 版（SOURCES 有链接） |
+| 微信读书 | WeRead | ❌ 无 | ❌ 无 | △ 去红点/圈子提示 | Maasea | **降级**：这是界面精简不是去广告；源测试条件：关微信读书通知、禁止其获取微信好友权限；会影响阅读页评论/分享数字显示 |
+| 腾讯新闻 | TencentNews | ✅ 需清缓存/全新安装 | ✅ 列表脚本 qq-news.js | — | app2smile | 与 QQ浏览器同文件 |
+| QQ浏览器 | TencentNews | △ 仅 1 条 exapp reject | — | — | fmz200 | 规则薄，效果有限 |
+| 网易新闻 | NetEaseNews | △ c.m.163.com/nc/gl/ reject-200 | △ 同左 | — | fmz200 | 仅 1 条，不要高估 |
+| 网易有道词典 | NetEaseNews | ✅ 启动弹窗 reject | ✅ 首页/学习 Tab 脚本净化 | ✅ 多条弹窗 reject | fmz200 | 与网易新闻同文件；commonsearch 被 reject 后搜索联想可能变弱 |
+| 墨迹天气 | MojiWeather | ✅ adlaunch.moji.com 分流 | ✅ 浮窗/商品推广 reject-200 | ✅ 我的页面净化 jsonjq | ddgksf2013 | **功能裁剪**：源规则同时屏蔽时景/发现页(forum)与关注流，不想要此裁剪就删那两行 |
+| 扫描全能王 | CamScanner | ❌ | ❌ | ❌ | 无可靠来源 | **降级-无规则**：可查脚本全是会员解锁（非去广告），本包不收录；文件为空说明，list 里有一条默认注释的未验证尝试 |
+| 菜鸟 | Cainiao | — | ✅ 首页推广/好物推荐脚本+reject | ✅ 问卷/角标 reject | ddgksf2013 | 源要求先卸载重装；含支付宝小程序内菜鸟广告拦截；amdc 脚本影响阿里系调度，异常先关此文件 |
+| Keep | Keep | ✅ kad/hc-ssp reject | ✅ 首页信息流脚本 | ✅ 应用内弹窗 reject | ddgksf2013 | 脚本同时做底部栏/我的页面净化，界面变化属预期 |
+
+✅=源中有对应规则 △=部分/尝试 ❌=无可靠规则
+
+## 冲突排查
+
+1. 先确认只启用了 AllInOne **或** 单 APP 文件，不要叠加；也不要与 zqzess 原 `MyRewrite.conf` 中同 APP 段落叠加（原包没有这 12 组，但 fmz/ddg 的其他合集可能重复）。
+2. 某 APP 异常（白屏、加载不出、登录异常）：在重写列表里单独停用该 APP 文件 → 强杀 APP 重开 → 恢复说明是该文件的问题，再逐段注释定位。
+3. 开屏还在：清 APP 缓存或卸载重装（闲鱼/菜鸟/腾讯新闻尤其如此），并确认 MITM 证书已信任、hostname 已包含该 APP 的主机名。
+4. 脚本类规则不生效：检查 QuantumultX 的脚本/重写开关，以及脚本 URL 能否打开（VERIFY.md 有抽查结果）。
+
+## 单独禁用方法
+
+- QuantumultX：重写订阅列表里关掉对应 `<App>` 那一条；用 AllInOne 时，把对应 `# ===== APP =====` 段落整段注释（行首加 `#`）或删除，并从 `[mitm] hostname` 删掉该 APP 主机名。
+- 分流：在 `FirstClassAdBlock.list` 中注释对应 APP 段落。
+- Loon/Surge/Shadowrocket：停用对应单 APP 插件/模块即可（这也是推荐按单文件导入的原因）。

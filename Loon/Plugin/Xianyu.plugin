@@ -1,0 +1,35 @@
+#!name=第一类APP去广告合集(12组)
+#!desc=小红书/闲鱼/夸克UC/WPS/喜马拉雅/微信读书/腾讯新闻QQ浏览器/网易新闻有道/墨迹/扫描全能王(降级)/菜鸟/Keep; 转换自本包QuantumultX版, 来源见SOURCES.md
+[Rewrite]
+# 闲鱼
+# > 开屏广告@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.*splash\.ads reject-200
+# > 首页右下角悬浮球@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.user.strategy.list jsonjq-response-body '.data.strategies = [{}]'
+# > 开屏通用广告@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.idle.ad.expose reject-200
+# > 首页顶部Tab@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlehome.home.circle.list jsonjq-response-body '.data.circleList |= map(select(.bizCode != "saveMoney"))'
+# > 首页信息流@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlehome.home.nextfresh jsonjq-response-body '.data.homeTopList |= [ .[0] ] | .data.sections |= map(select(.data.bizType == "item"))'
+# > 搜索填词@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.search.shade jsonjq-response-body '.data.singleShadeWords =[{}]'
+# > 猜你可能找@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.item.search.activate jsonjq-response-body '.data.cardList = [{}]'
+# > 搜索发现@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.search.discover jsonjq-response-body 'del(.data.resultList)'
+# > 我的页面@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.idle.user.page.my.adapter jsonjq-response-body '.data.ability=[] | .data.container.sections |= map(select(.sectionBizCode | test("head|user|trade")))'
+# > 我的页面信息流处理@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.item.buy.feeds jsonjq-response-body 'del(.data.sections)'
+# > 本地信息流AD@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.local.home jsonjq-response-body '.data.sections |= map(select(.data.bizType == "item"))'
+# > 搜索结果信息流AD@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idlemtopsearch.search jsonjq-response-body '.data.resultList |= map(select(.data.item.main.clickParam.args.biz_type == "item"))'
+# > 商品底部推荐商品信息流AD@ddgksf2013
+^https?:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop.taobao.idle.item.recommend jsonjq-response-body '.data.cardList |= map(select(.cardData.bizType != "mamaAD"))'
+# > AMDC处理@ddgksf2013
+^http:\/\/[a-zA-Z0-9_-]+(\.[a-zA-Z0-9_-]+){1,4}(:\d+)?\/amdc\/mobileDispatch script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js
+
+[MITM]
+hostname = edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, open-cms-api.uc.cn, open-cms-api.quark.cn, ios.wps.cn, mobile-pic.cache.iciba.com, *.xima*.*, *.xmcdn.*, i.weread.qq.com, news.ssp.qq.com, r.inews.qq.com, us.l.qq.com, c.m.163.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, *.api.moji.com, tnc*-*.zijieapi.com, *.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com, hc-ssp.sm.cn, api.gotokeep.com, 42.187.199.248, kad.gotokeep.com

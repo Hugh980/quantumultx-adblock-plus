@@ -1,0 +1,12 @@
+#!name=第一类APP去广告合集(12组)
+#!desc=转换自本包QuantumultX版, jsonjq类规则Shadowrocket支持有限, 失效请用原厂模块(见SOURCES.md)
+
+[URL Rewrite]
+# WPS Office
+^https?:\/\/ios\.wps\.cn\/ad-statistics-service reject header
+^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ reject-200 header
+
+[Script]
+
+[MITM]
+hostname = %APPEND% edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, open-cms-api.uc.cn, open-cms-api.quark.cn, ios.wps.cn, mobile-pic.cache.iciba.com, *.xima*.*, *.xmcdn.*, i.weread.qq.com, news.ssp.qq.com, r.inews.qq.com, us.l.qq.com, c.m.163.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, *.api.moji.com, tnc*-*.zijieapi.com, *.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com, hc-ssp.sm.cn, api.gotokeep.com, 42.187.199.248, kad.gotokeep.com

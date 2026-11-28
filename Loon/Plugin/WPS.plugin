@@ -1,0 +1,9 @@
+#!name=第一类APP去广告合集(12组)
+#!desc=小红书/闲鱼/夸克UC/WPS/喜马拉雅/微信读书/腾讯新闻QQ浏览器/网易新闻有道/墨迹/扫描全能王(降级)/菜鸟/Keep; 转换自本包QuantumultX版, 来源见SOURCES.md
+[Rewrite]
+# WPS Office
+^https?:\/\/ios\.wps\.cn\/ad-statistics-service reject
+^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ reject-200
+
+[MITM]
+hostname = edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, acs.m.goofish.com, g-acs.m.goofish.com, open-cms-api.uc.cn, open-cms-api.quark.cn, ios.wps.cn, mobile-pic.cache.iciba.com, *.xima*.*, *.xmcdn.*, i.weread.qq.com, news.ssp.qq.com, r.inews.qq.com, us.l.qq.com, c.m.163.com, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, *.api.moji.com, tnc*-*.zijieapi.com, *.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com, hc-ssp.sm.cn, api.gotokeep.com, 42.187.199.248, kad.gotokeep.com

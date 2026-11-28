@@ -1,0 +1,9 @@
+# WPS Office 去广告/净化 — FirstClass增量包 (基于 zqzess/rule_for_quantumultX 规范)
+# 来源: fmz200/wool_scripts QuantumultX/rewrite/split/partW/WPS.snippet
+# 说明: 降级：fmz源仅2条reject(广告统计+金山词霸信息流图)，无开屏脚本；网传WPS脚本均为会员解锁，不属去广告，未收录
+# 抓取/整理日期: 2026-11-28
+
+^https?:\/\/ios\.wps\.cn\/ad-statistics-service url reject
+^https?:\/\/mobile-pic\.cache\.iciba\.com\/feeds_ad\/ url reject-200
+
+hostname = ios.wps.cn, mobile-pic.cache.iciba.com

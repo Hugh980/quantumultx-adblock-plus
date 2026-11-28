@@ -1,0 +1,9 @@
+# 微信读书 去广告/净化 — FirstClass增量包 (基于 zqzess/rule_for_quantumultX 规范)
+# 来源: Maasea/sgmodule WeRead.sgmodule + Script/WeRead/weread.js
+# 说明: 降级：无可靠开屏/信息流去广告脚本来源；Maasea源为界面精简(去提示/红点)，不是广告拦截。开启前需关微信读书通知、禁止其获取微信好友权限(源作者测试条件)
+# 抓取/整理日期: 2026-11-28
+
+# 微信阅读精简（非开屏去广告）：去底部小红点、阅读页圈子提示、评论/分享数字提示
+^https?:\/\/i\.weread\.qq\.com\/(book\/(reading[sS]tat|chapterReview)|user\/profile|groups\/readerEntrance|review\/list|mobileSync) url script-response-body https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/WeRead/weread.js
+
+hostname = i.weread.qq.com
