@@ -179,6 +179,9 @@
 # > 菜鸟裹裹_通用广告请求@ddgksf2013
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(?!.*_home) reject-200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow\.cn reject-200
+# > 菜鸟裹裹_新版广告接口(2026-12-06真机实测: 接口更名 nbnetflow.ads.* 改为 guoguo.ads.*, 如 ads.click.reply.cn, 主机含 netflow-reply-mtop.cainiao.com; 旧规则保留兼容)
+^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.ads\. reject-200
+^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.ads\. reject-200
 # > 菜鸟裹裹_首页底部商品推广@ddgksf2013
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.nbcps\.presentation\.fetch\.cn reject-200
 # > 菜鸟裹裹_底部角标推广@ddgksf2013

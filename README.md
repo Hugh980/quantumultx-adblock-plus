@@ -45,7 +45,7 @@ Loon / Surge / Shadowrocket：分别导入 `Loon/Plugin/FirstClassAdBlock.plugin
 | 网易有道词典 | NetEaseNews | ✅ 启动弹窗 reject | ✅ 首页/学习 Tab 脚本净化 | ✅ 多条弹窗 reject | fmz200 | 与网易新闻同文件；commonsearch 被 reject 后搜索联想可能变弱 |
 | 墨迹天气 | MojiWeather | ✅ adlaunch.moji.com 分流 | ✅ 浮窗/商品推广 reject-200 | ✅ 我的页面净化 jsonjq | ddgksf2013 | **功能裁剪**：源规则同时屏蔽时景/发现页(forum)与关注流，不想要此裁剪就删那两行 |
 | 扫描全能王 | CamScanner | ❌ | ❌ | ❌ | 无可靠来源 | **降级-无规则**：可查脚本全是会员解锁（非去广告），本包不收录；文件为空说明，list 里有一条默认注释的未验证尝试 |
-| 菜鸟 | Cainiao | — | ✅ 首页推广/好物推荐脚本+reject | ✅ 问卷/角标 reject | ddgksf2013 | 源要求先卸载重装；含支付宝小程序内菜鸟广告拦截；amdc 脚本影响阿里系调度，异常先关此文件 |
+| 菜鸟 | Cainiao | — | ✅ 首页推广/好物推荐脚本+reject | ✅ 问卷/角标 reject | ddgksf2013 | 源要求先卸载重装；含支付宝小程序内菜鸟广告拦截；amdc 脚本影响阿里系调度，异常先关此文件；2026-12-06 实测接口更名 guoguo.ads.*，已补覆盖（见修复记录） |
 | Keep | Keep | ✅ kad/hc-ssp reject | ✅ 首页信息流脚本 | ✅ 应用内弹窗 reject | ddgksf2013 | 脚本同时做底部栏/我的页面净化，界面变化属预期 |
 
 ✅=源中有对应规则 △=部分/尝试 ❌=无可靠规则
@@ -70,9 +70,9 @@ Loon / Surge / Shadowrocket：分别导入 `Loon/Plugin/FirstClassAdBlock.plugin
 | APP | QuantumultX | 其他客户端 | 说明 |
 |---|---|---|---|
 | 番茄小说/番茄听书 | `QuantumultX/rewrite/FanQieNovel.qxrewrite` + `QuantumultX/rules/FanQieNovel.list`（必须配合） | Loon `FanQieNovel.plugin` / Surge `FanQieNovel.sgmodule` / Shadowrocket `FanQieNovel.module`（只需模块一个） | 原项目 v3.0；QX 只加分流或只加重写都无效 |
-| 哔哩哔哩 | `QuantumultX/rewrite/Bilibili.qxrewrite` | Loon `Bilibili.plugin` / Surge `Bilibili.sgmodule` | blackmatrix7 bilibili_plus.js：开屏/推荐/追番/直播/动态/我的；文件前 3 条是 NobyDa 番剧地区切换与 1080P+，非去广告，不需要可删 |
-| 知乎 | `QuantumultX/rewrite/Zhihu.qxrewrite`（由原 Loon 版转换） | Loon `Zhihu.plugin` / Surge `Zhihu.sgmodule`（含完整分流，优先用原版） | blackmatrix7 zhihu.js：信息流/回答/评论/热榜去广告；QX 版只有重写段，分流域名见文件头注释 |
-| 微博 | `QuantumultX/rewrite/Weibo.qxrewrite` | 原项目无独立 Loon/Surge 微博模块（在 MyRewrite/MyAdBlock 大杂烩内） | yichahucha 脚本（开屏+信息流），多年未更新，新版微博可能部分失效 |
+| 哔哩哔哩 | `QuantumultX/rewrite/Bilibili.qxrewrite` | Loon `Bilibili.plugin` / Surge `Bilibili.sgmodule` / Shadowrocket `Bilibili.module`（无脚本版，见说明） | blackmatrix7 bilibili_plus.js 已于 2026-11-29 实测 404，故 Shadowrocket 版只有域名拦截 + URL 重写（开屏靠分流拦截，信息流脚本过滤缺失）；文件前 3 条是 NobyDa 番剧地区切换与 1080P+，非去广告，不需要可删 |
+| 知乎 | `QuantumultX/rewrite/Zhihu.qxrewrite`（由原 Loon 版转换） | Loon `Zhihu.plugin` / Surge `Zhihu.sgmodule`（含完整分流，优先用原版）/ Shadowrocket `Zhihu.module`（已含 Loon 分流 + 12 条脚本，脚本 2026-11-29 实测在线） | blackmatrix7 zhihu.js：信息流/回答/评论/热榜去广告；QX 版只有重写段，分流域名见文件头注释 |
+| 微博 | `QuantumultX/rewrite/Weibo.qxrewrite` | 原项目无独立 Loon/Surge 微博模块（在 MyRewrite/MyAdBlock 大杂烩内）/ Shadowrocket `Weibo.module`（脚本版，2026-11-29 实测在线） | yichahucha 脚本（开屏+信息流），多年未更新，新版微博可能部分失效 |
 
 番茄 raw 订阅示例：
 - 重写：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/QuantumultX/rewrite/FanQieNovel.qxrewrite`
@@ -84,7 +84,9 @@ Loon / Surge / Shadowrocket：分别导入 `Loon/Plugin/FirstClassAdBlock.plugin
 - Shadowrocket 只加模块：`Shadowrocket/module/FirstClassAdBlock.module`（合集，一个链接即可）。该模块已包含 [Rule]（由 FirstClassAdBlock.list 转换的 93 条域名拦截）+ [URL Rewrite] + [Script] + [MITM] 四段，对应第一类 12 组 APP 的全部规则。
 - raw 链接：`https://raw.githubusercontent.com/Hugh980/quantumultx-adblock-plus/main/Shadowrocket/module/FirstClassAdBlock.module`
 - 番茄小说另加 `Shadowrocket/module/FanQieNovel.module`（同样是 Rule+Rewrite+MITM 一体）。
+- 哔哩哔哩、知乎、微博另加 `Shadowrocket/module/Bilibili.module`、`Zhihu.module`、`Weibo.module`（2026-11-29 新增；Bilibili 为无脚本版，见上表说明）。
 - 注意：QX 专属的 jsonjq 规则（如闲鱼信息流过滤）在模块里被注释为未转换，Shadowrocket 下闲鱼只有开屏等 reject 规则生效，信息流过滤无效，属已知限制。
 
 ## 修复记录
 - 2026-11-28 喜马拉雅开屏：实测仍有开屏（携程广告）。原因：原 ddg 规则只有 MITM 后才触发的 URL Rewrite，且开屏素材会被 APP 预缓存。已给 Shadowrocket 合集/喜马拉雅单模块和 QX 分流 list 补上 fmz200（2026-11-11 版）的域名级拦截：adse/adse-v2/ad/adbehavior/location.ximalaya.com 等，不依赖 MITM。**用户侧必须清喜马拉雅缓存或卸载重装**，否则已缓存的开屏还会播完本轮。
+- 2026-12-06 菜鸟广告接口更名：真机日志实测新版菜鸟把广告接口从 `mtop.cainiao.guoguo.nbnetflow.ads.*` 更名为 `mtop.cainiao.guoguo.ads.*`（如 `ads.click.reply.cn`，主机 `netflow-reply-mtop.cainiao.com`），旧规则会漏拦。已在 Shadowrocket 合集/菜鸟单模块、QX 菜鸟单文件/AllInOne 合并版（含同源 snippet）、Loon 与 Surge 的菜鸟单文件/合集共 10 个文件中各补 2 条新家族规则（cainiao.com 与 taobao.com 网关各一），旧 nbnetflow 规则保留兼容。
