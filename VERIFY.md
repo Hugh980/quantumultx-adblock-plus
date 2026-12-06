@@ -72,3 +72,14 @@
   - Surge：`Module/FirstClassAdBlock.sgmodule`、`Module/Cainiao.sgmodule`（`- reject-200` 格式）
 - 自检：逐文件回读菜鸟段，新增 2 条各出现 1 次、无重复行；[URL Rewrite]/[Rewrite]/[Script]/[MITM] 段结构完整，新增规则均位于菜鸟段内、紧随原 nbnetflow.ads.mshow 规则之后。
 - 未实测：新规则尚未在真机验证拦截效果（需用户更新模块后打开菜鸟确认开屏/广告位变化），与第 5 节相同口径。
+
+## 8. 2026-12-06 补充：聚合广告 SDK 缺口补拦（穿山甲备用域名 + 优量汇 QUIC）
+
+- 证据来源：用户真机 Shadowrocket 全量日志（2026-12-06 20:53 菜鸟冷启动），同一秒内多个广告 SDK 并发请求，证开屏为聚合竞价下发。其中 `api-access.pangolin-sdk-toutiao1.com:443` 为 HTTPS 直连放行（现有重写模式仅匹配 `pangolin-sdk-toutiao.com`）；`sdkquic.e.qq.com`、`v3.gdt.qq.com`、`c3.gdt.qq.com` 为 UDP（QUIC）放行，`sdk.e.qq.com`、`mi.gdt.qq.com` 为 HTTPS 放行。同批日志中穿山甲主域名 api-access.pangolin-sdk-toutiao.com、zijieapi、pglstatp 及菜鸟 batch.show.v2/mshow 均已被现有规则拒绝。
+- 本次修改：新增 6 条域名级 REJECT（DOMAIN-SUFFIX pangolin-sdk-toutiao1.com；DOMAIN sdk.e.qq.com、mi.gdt.qq.com、v3.gdt.qq.com、c3.gdt.qq.com、sdkquic.e.qq.com），落在 3 个文件：
+  - Shadowrocket：`module/FirstClassAdBlock.module`（[Rule] 段）、`module/Cainiao.module`（新建 [Rule] 段）
+  - QuantumultX：`rules/FirstClassAdBlock.list`（HOST/HOST-SUFFIX 等价格式）
+  - Loon `Plugin/FirstClassAdBlock.plugin` 与 Surge `Module/FirstClassAdBlock.sgmodule` 合集均无 [Rule] 规则段（只有 Rewrite/Script/MITM），本次未同步，已在此注明。
+  - 未加日志中出现的其他 SDK 域名（ssp.iytcdn.com、sdk.1rtb.net、ubix 系），不在本次用户同意范围。
+- 自检：逐文件回读，6 条新规则各出现 1 次、无重复、未改动任何已有规则；Shadowrocket 两个模块段结构完整。
+- 未实测：新规则尚未在真机验证（需用户更新模块后多次冷启动菜鸟观察开屏频率），与第 5 节相同口径。

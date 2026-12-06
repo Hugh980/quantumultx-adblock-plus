@@ -1,6 +1,15 @@
 #!name=第一类APP去广告合集(12组)
 #!desc=转换自本包QuantumultX版, jsonjq类规则Shadowrocket支持有限, 失效请用原厂模块(见SOURCES.md)
 
+[Rule]
+# 聚合广告SDK缺口补拦 (2026-12-06真机实测: 穿山甲备用域名 pangolin-sdk-toutiao1.com 逃逸现有重写 + 腾讯优量汇GDT走QUIC/UDP, 域名级REJECT; 只封下列确切主机/后缀, 不动qq.com大域)
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,mi.gdt.qq.com,REJECT
+DOMAIN,v3.gdt.qq.com,REJECT
+DOMAIN,c3.gdt.qq.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
+
 [URL Rewrite]
 # 菜鸟
 # > 菜鸟裹裹_amdc处理@ddgksf2013

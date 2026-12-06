@@ -121,3 +121,11 @@ HOST-SUFFIX,adse-v2.ximalaya.com,REJECT
 HOST-SUFFIX,adbehavior.ximalaya.com,REJECT
 HOST-SUFFIX,location.ximalaya.com,REJECT
 HOST-SUFFIX,xdcs-collector.ximalaya.com,REJECT
+
+# 聚合广告SDK缺口补拦 (2026-12-06真机实测: 穿山甲备用域名 + 腾讯优量汇GDT含QUIC)
+HOST-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+HOST,sdk.e.qq.com,REJECT
+HOST,mi.gdt.qq.com,REJECT
+HOST,v3.gdt.qq.com,REJECT
+HOST,c3.gdt.qq.com,REJECT
+HOST,sdkquic.e.qq.com,REJECT

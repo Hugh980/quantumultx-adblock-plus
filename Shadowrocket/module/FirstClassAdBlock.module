@@ -12,6 +12,13 @@ DOMAIN-SUFFIX,adse-v2.ximalaya.com,REJECT
 DOMAIN-SUFFIX,adbehavior.ximalaya.com,REJECT
 DOMAIN-SUFFIX,location.ximalaya.com,REJECT
 DOMAIN-SUFFIX,xdcs-collector.ximalaya.com,REJECT
+# 聚合广告SDK缺口补拦 (2026-12-06真机实测: 穿山甲备用域名 pangolin-sdk-toutiao1.com 逃逸现有重写 + 腾讯优量汇GDT走QUIC/UDP, 域名级REJECT; 只封下列确切主机/后缀, 不动qq.com大域)
+DOMAIN-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+DOMAIN,sdk.e.qq.com,REJECT
+DOMAIN,mi.gdt.qq.com,REJECT
+DOMAIN,v3.gdt.qq.com,REJECT
+DOMAIN,c3.gdt.qq.com,REJECT
+DOMAIN,sdkquic.e.qq.com,REJECT
 # 由 QuantumultX/rules/FirstClassAdBlock.list 转换 (HOST->DOMAIN), 与重写/脚本段同属第一类12组
 DOMAIN,ads-img-qc.xhscdn.com,REJECT
 DOMAIN,ads-img-al.xhscdn.com,REJECT
