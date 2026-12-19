@@ -111,7 +111,10 @@ HOST-SUFFIX,adlaunch.moji.com,REJECT
 # 扫描全能王 — 降级尝试, 未验证: 仅拦截已知广告图片/统计类子域猜测会误伤, 故默认注释, 需要时自行去掉 #
 #HOST-SUFFIX,ad.intsig.net,REJECT
 
-# 喜马拉雅开屏 (2026-11-28补, fmz200)
+# 哔哩哔哩商业化域名（只拦广告转化/计费，不影响 app.bilibili.com 核心 API）
+HOST-SUFFIX,cm.bilibili.com,REJECT
+
+# 喜马拉雅开屏 (2026-11-28补, fmz200; 2026-12-19 补 open/upos-app 两个现行广告域)
 HOST,adsehera.ximalaya.com,REJECT
 HOST,adse.wsa.ximalaya.com,REJECT
 HOST,adbehavior.wsa.ximalaya.com,REJECT
@@ -119,13 +122,19 @@ HOST-SUFFIX,ad.ximalaya.com,REJECT
 HOST-SUFFIX,adse.ximalaya.com,REJECT
 HOST-SUFFIX,adse-v2.ximalaya.com,REJECT
 HOST-SUFFIX,adbehavior.ximalaya.com,REJECT
+HOST-SUFFIX,open.ximalaya.com,REJECT
+HOST-SUFFIX,upos-app.ximalaya.com,REJECT
 HOST-SUFFIX,location.ximalaya.com,REJECT
 HOST-SUFFIX,xdcs-collector.ximalaya.com,REJECT
 
-# 聚合广告SDK缺口补拦 (2026-12-06真机实测: 穿山甲备用域名 + 腾讯优量汇GDT含QUIC)
+# 聚合广告SDK缺口补拦 (菜鸟开屏为聚合竞价；2026-12-06真机实测 + 2026-12-19 补全集群)
+# 注意: Shadowrocket/Loon/Surge 的 DOMAIN-SUFFIX 不支持通配符，穿山甲各集群必须逐条列出（.com/1.com/2.com/-b.com）
+HOST-SUFFIX,pangolin-sdk-toutiao.com,REJECT
 HOST-SUFFIX,pangolin-sdk-toutiao1.com,REJECT
+HOST-SUFFIX,pangolin-sdk-toutiao2.com,REJECT
+HOST-SUFFIX,pangolin-sdk-toutiao-b.com,REJECT
+HOST-SUFFIX,pglstatp-toutiao.com,REJECT
+# 腾讯优量汇 GDT（含 QUIC/UDP 域名；用 gdt.qq.com 后缀一次覆盖 mi/v3/c3/img 等集群，不动 qq.com 主域）
+HOST-SUFFIX,gdt.qq.com,REJECT
 HOST,sdk.e.qq.com,REJECT
-HOST,mi.gdt.qq.com,REJECT
-HOST,v3.gdt.qq.com,REJECT
-HOST,c3.gdt.qq.com,REJECT
 HOST,sdkquic.e.qq.com,REJECT

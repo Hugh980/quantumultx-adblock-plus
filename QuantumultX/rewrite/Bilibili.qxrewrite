@@ -1,5 +1,15 @@
-# [本仓库搬入] 来源: zqzess/rule_for_quantumultX QuantumultX/rewrite/bilibili.qxrewrite
-# 内含 blackmatrix7 bilibili_plus.js 去广告 + NobyDa 番剧地区/1080P 脚本(后者非去广告, 不需要可删前3条)
+# 哔哩哔哩 去广告/净化 — Quantumult X
+# 来源:
+#   - zqzess/rule_for_quantumultX QuantumultX/rewrite/bilibili.qxrewrite（NobyDa 番剧地区/1080P 脚本）
+#   - fmz200/wool_scripts Surge/module/split/partB/bilibili.sgmodule（2026-11-11：splash/list|show|event/list2）
+#   - ZJ-zhangcn/Stash-AdBlock Stash/Bilibili.stoverride（2026-12-19：9.22.0/9.24.0 实测新版品牌开屏接口）
+#   - app2smile/rules module/bilibili-qx.conf + js/bilibili-json.js（推荐流 / tab v2）
+# 2026-12-19 修复（开屏仍在的原因）:
+#   1) 原 hostname 缺 app.bilibili.com / app.biliapi.net，splash 规则从未被 MITM 命中；
+#   2) 原 blackmatrix7 bilibili_plus.js 的 raw 链接已 404（2026-11-29 实测）；
+#   3) 原规则只写 splash/list，漏了现在实际下发广告的 splash/show、splash/event/list2，
+#      以及 9.22+/9.24 新增的 advertise/home、advertising_position、v2/splash/brand/config。
+# 说明: 前 3 条 NobyDa 番剧地区/1080P 属功能增强、非去广告，不需要可删。
 
 #番剧地区自动切换
 ^https:\/\/ap(p|i)\.bili(bili|api)\.(com|net)\/(pgc\/view\/v\d\/app\/season|x\/v\d\/search\/defaultwords)\?access_key url script-response-body https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Bili_Auto_Regions.js
@@ -8,28 +18,41 @@
 # 哔哩哔哩番剧开启1080P+ （by NobyDa）
 ^https:\/\/ap(p|i)\.bilibili\.com\/((pgc\/player\/api\/playurl)|(x\/v2\/account\/myinfo\?)|(x\/v2\/account/mine\?)) url script-response-body https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilifj.js
 
+# ========== 开屏广告（最高优先级，放最前） ==========
+# 2026-12 现行开屏接口：/splash/list 预加载候选，/splash/show 真正下发，/splash/event/list2 活动开屏。
+# QX 用 jsonjq 清空 data.list / data.show / data.event_list，保留 max_time、splash_request_id 等字段；不依赖第三方脚本；同时覆盖 app.bilibili.com 与 app.biliapi.net 备用域。
+^https?:\/\/(app\.bilibili\.com|app\.biliapi\.net)\/x\/v2\/splash\/(list|show|event\/list2)(?:\?|$) url jsonjq-response-body 'if (.data|type)=="object" then .data |= ((if (.list|type)=="array" then .list=[] else . end) | (if (.show|type)=="array" then .show=[] else . end) | (if (.event_list|type)=="array" then .event_list=[] else . end)) else . end'
+# 新版独立品牌开屏/广告位接口（9.22.0 / 9.24.0 真机与解密 IPA 实测）
+^https?:\/\/(app\.bilibili\.com|app\.biliapi\.net)\/(advertise\/home|advertising_position|v2\/splash\/brand\/config(\/page)?)(?:\?|$) url reject-dict
+
+# ========== 信息流 / 动态 / 直播 / 我的 ==========
+# 推荐去广告（app2smile JSON 脚本，原地址可用）
+^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$) url script-response-body https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js
+# 推荐页竖屏 story 流去广告（zqzess 备份的 bilibili_plus.js，原 blackmatrix7 链接已 404）
+^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story(?:\?|$) url script-response-body https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js
+# 标签页处理 v2（当前版本）
+^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab\/v2(?:\?|$) url script-response-body https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js
+# 标签页处理（旧版 v1 兼容）
+^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab(?:\?|$) url script-response-body https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js
+# 我的页面处理
+^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine(?:\?|$) url script-response-body https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js
 # 去除动态中的话题
 ^https?:\/\/api\.vc\.bilibili\.com\/topic_svr\/v1\/topic_svr url reject-dict
 # 去除动态中的最常访问
 ^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/mix_uplist url reject-dict
-# 可能的一些推广(beta)
-^https?:\/\/api\.bilibili\.com\/pgc\/season\/app\/related\/recommend\? url reject-dict
-# 推荐去广告
-^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index url script-response-body https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js
-# 追番去广告
-^https?:\/\/api\.bilibili\.com\/pgc\/page\/bangumi url script-response-body https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js
-# 直播去广告
-^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom url script-response-body https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js
 # 动态去广告
-^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/dynamic_(history|new)\? url script-response-body https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js
-# 开屏去广告
-^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/list url script-response-body https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js
-# 标签页处理
-^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab url script-response-body https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js
-# 我的页面处理
-^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine url script-response-body https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js
+^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/dynamic_(history|new)\? url script-response-body https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js
+# 追番去广告
+^https?:\/\/api\.bilibili\.com\/pgc\/page\/bangumi url script-response-body https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js
+# 直播去广告
+^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom url script-response-body https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js
+# 可能的一些推广(beta) / 小卡片广告
+^https?:\/\/api\.bilibili\.com\/pgc\/season\/app\/related\/recommend\? url reject-dict
+^https?:\/\/api\.bilibili\.com\/pgc\/season\/player\/cards url reject-dict
+# 首页右上角活动入口
+^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity url reject-dict
 # 漫画去广告
 ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/Flash url reject-dict
 ^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/ListFlash url reject-dict
 
-hostname = ap?.bilibili.com, ap?.biliapi.net,manga.bilibili.com,api.live.bilibili.com,api.vc.bilibili.com
+hostname = app.bilibili.com, app.biliapi.net, api.bilibili.com, api.live.bilibili.com, api.vc.bilibili.com, manga.bilibili.com, grpc.biliapi.net, ap?.bilibili.com, ap?.biliapi.net

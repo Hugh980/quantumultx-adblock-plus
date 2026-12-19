@@ -1,7 +1,10 @@
 # 喜马拉雅 去广告/净化 — FirstClass增量包 (基于 zqzess/rule_for_quantumultX 规范)
 # 来源: ddgksf2013/Rewrite AdBlock/Ximalaya.conf; fmz200/wool_scripts QuantumultX/rewrite/split/partX/Ximalaya.snippet (备选)
 # 说明: 开屏+首页横幅/信息流+我的页面；ddg脚本版
-# 抓取/整理日期: 2026-11-28
+# 抓取/整理日期: 2026-11-28；2026-12-19 修复开屏：
+#   - 补 open.ximalaya.com / upos-app.ximalaya.com 两个现行广告域名（fmz200 2026-11-11 ver）
+#   - 开屏兜底正则补 adse-v2 / adsehera / adbehavior.wsa / open / upos-app
+#   - MITM 主机名补充 fmz200 现行显式主机；域名级 REJECT 在 FirstClassAdBlock.list 及各客户端 [Rule]，不依赖 MITM/QUIC
 
 # > XiMaLaYa_喜马拉雅_首页顶部去除直播@ddgksf2013
 ^https?:\/\/.*\.xima.*\.com\/discovery-category\/customCategories url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js
@@ -30,7 +33,7 @@
 # > XiMaLaYa_喜马拉雅_屏蔽版本更新@ddgksf2013
 ^https?:\/\/.*\.xima.*\.com\/butler-portal\/versionCheck url reject
 # > XiMaLaYa_喜马拉雅_屏蔽开屏广告@ddgksf2013
-^https?:\/\/(adse\.wsa|adse|adbehavior|xdcs-collector)\.xima.*\.com\/.* url reject
+^https?:\/\/(adsehera\.ximalaya\.com|adse(?:-v2)?(?:\.wsa)?\.ximalaya\.com|adbehavior(?:\.wsa)?\.ximalaya\.com|ad\.ximalaya\.com|open\.ximalaya\.com|upos-app\.ximalaya\.com|xdcs-collector\.ximalaya\.com)\/.* url reject
 # > XiMaLaYa_喜马拉雅_屏蔽位置请求@ddgksf2013
 ^https?:\/\/.*\.xima.*\.com\/mobile\/discovery\/v\d\/location url reject
 # > XiMaLaYa_喜马拉雅_屏蔽热搜词@ddgksf2013
@@ -52,4 +55,4 @@
 # > XiMaLaYa_喜马拉雅_去除我的页面Ad_Tag@ddgksf2013
 ^https?:\/\/.*\.xima.*\.com\/mobile-user\/v\d\/homePage url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/ximalaya_json.js
 
-hostname = *.xima*.*, *.xmcdn.*
+hostname = gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, live.ximalaya.com, livewsa.ximalaya.com, *.xmcdn.com, *.xima*.*

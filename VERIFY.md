@@ -1,5 +1,7 @@
 # VERIFY.md — 校验记录
 
+> 历史记录说明：第 6/7/8 节写于 2026-11-29～12-06，其中“Bilibili.module 不存在/无脚本”“Loon/Surge 合集无 [Rule]”“Surge 使用 - reject-200 格式”等均为当时状态；这些遗留问题已在第 9 节（2026-12-19）修复并重新校验。
+
 校验日期：2026-11-28。校验对象：本包全部 QuantumultX/rewrite/*.qxrewrite、snippet/*.snippet、rules/FirstClassAdBlock.list。
 
 ## 1. 语法格式校验（脚本自动检查）
@@ -83,3 +85,59 @@
   - 未加日志中出现的其他 SDK 域名（ssp.iytcdn.com、sdk.1rtb.net、ubix 系），不在本次用户同意范围。
 - 自检：逐文件回读，6 条新规则各出现 1 次、无重复、未改动任何已有规则；Shadowrocket 两个模块段结构完整。
 - 未实测：新规则尚未在真机验证（需用户更新模块后多次冷启动菜鸟观察开屏频率），与第 5 节相同口径。
+
+## 9. 2026-12-19 补充：喜马拉雅/菜鸟/Bilibili 开屏修复校验
+
+### 9.1 根因证据
+
+- **Bilibili**
+  - 原 `QuantumultX/rewrite/Bilibili.qxrewrite` 的 hostname 为 `ap?.bilibili.com, ap?.biliapi.net, ...`，不包含 `app.bilibili.com`，导致所有匹配 `https://app.bilibili.com/...` 的开屏/推荐/我的规则从未进入 MITM。Loon/Surge 的 `Bilibili` 模块 hostname 已有 `app.bilibili.com`，但 QX 版没有。
+  - 原规则引用的 `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js` 实测 404（2026-11-29、2026-12-19 两次）。
+  - 实时探测（2026-12-19，无登录参数）验证接口存在与响应结构：
+    - `https://app.bilibili.com/x/v2/splash/list?...` → `{"code":0,"data":{...,"splash_request_id":...}}`
+    - `https://app.bilibili.com/x/v2/splash/show?...` → `{"code":0,"data":{"show":[],"splash_request_id":...}}`
+    - `https://app.bilibili.com/x/v2/splash/event/list2?...` → `{"code":0,"data":{"event_list":[],"account":{}}}`
+  - 现行 `splash/show` 返回 `data.show` 数组（而不是旧脚本只 `delete body.data.show` 的单一对象），需同时处理 `splash/list`、`splash/show`、`splash/event/list2`；另据 ZJ-zhangcn 2026-12-19 `Stash-AdBlock`（iPhone 9.22.0 真机 + 9.24.0 IPA）证据，9.22+ 新增品牌开屏/广告接口 `advertise/home`、`advertising_position`、`v2/splash/brand/config(/page)`，备用域 `app.biliapi.net`。
+  - 修复：QX 开屏三接口用 `jsonjq-response-body` 清空 `data.list/data.show/data.event_list`、保留 max_time 等字段（不依赖脚本）；Loon/Shadowrocket 用 `reject-dict` 返回空 JSON；Surge 的 URL Rewrite 按官方手册只支持 header/302/307/reject，改用 `[Body Rewrite] http-response-jq` 清空三数组（保留 max_time 等字段）；独立品牌接口 QX/Loon/Shadowrocket 用 `reject-dict`，Surge 用 `_ reject`；QX MITM 补 `app.bilibili.com`、`app.biliapi.net`、`grpc.biliapi.net`；feed/tab v2 改用 app2smile `bilibili-json.js`，story/旧 tab/mine/动态/追番/直播改用 zqzess 备份 `bilibili_plus.js`；新建 `Shadowrocket/module/Bilibili.module`。
+- **喜马拉雅**
+  - 原域名级 REJECT 只存在于 QX 分流 list 与 Shadowrocket 模块；Loon `Ximalaya.plugin`、Surge `Ximalaya.sgmodule` 及其两个 FirstClass 合集没有 `[Rule]` 段，只依赖 MITM URL Rewrite，QUIC/UDP 或未 MITM 时直接放行。
+  - 原名单缺 fmz200 2026-11-11 版的 `open.ximalaya.com`、`upos-app.ximalaya.com`。
+  - 修复：Loon/Surge/Shadowrocket 的 Ximalaya 单文件与 FirstClassAdBlock 合集全部补 11 条域名级 REJECT（adsehera/adse.wsa/adbehavior/adbehavior.wsa/ad.ximalaya.com/adse.ximalaya.com/adse-v2.ximalaya.com/open/upos-app/location/xdcs-collector）；QX 分流 list 补 open/upos-app；QX/QX 合集 rewrite 的兜底正则补 adse-v2/adsehera/adbehavior.wsa/open/upos-app；MITM 显式补 gslbali/search/searchwsa/mobile/mobilehera/mobwsa/m/mwsa/live/livewsa 与 `*.xmcdn.com`（保留 `*.xima*.*` 兼容旧脚本 rewrite）。
+- **菜鸟**
+  - 原通用规则 `nbnetflow\.ads\.` 要求 `ads` 后必须有点，无法匹配无后缀配置/开屏接口 `.../gw/mtop.cainiao.guoguo.nbnetflow.ads`（ZJ-zhangcn 2026-12-18 实测；fmz200 2026-11-11 Surge 也单独写了 `guide-acs...nbnetflow.ads - reject`）。
+  - 聚合 SDK 域名拦截此前只在 QX list + Shadowrocket 模块；Loon/Surge 的 Cainiao 单文件与合集没有 `[Rule]`，且穿山甲只列了 `1.com` 一个集群。
+  - 修复：QX/AllInOne、Loon、Shadowrocket 的 Cainiao 段在通用规则前加 `cainiao.com` 与 `taobao.com` 网关两条 nbnetflow.ads 裸接口 `reject-dict`，Surge 按官方手册用 `_ reject`；Loon/Surge 单文件及合集补贴 SDK 域名级 REJECT；QX list 同步。穿山甲按已知四集群逐条：`pangolin-sdk-toutiao.com`、`pangolin-sdk-toutiao1.com`、`pangolin-sdk-toutiao2.com`、`pangolin-sdk-toutiao-b.com`，另加素材域 `pglstatp-toutiao.com`；优量汇用 `gdt.qq.com` 后缀 + `sdk.e.qq.com`、`sdkquic.e.qq.com`，不动 `qq.com` 主域。
+
+### 9.2 自动校验（2026-12-19）
+
+- 目标 QX 文件（Bilibili/Cainiao/Ximalaya/AllInOne 的 rewrite 与 snippet）：逐行解析生效规则，正则可编译、动作合法、每个文件 hostname 仅 1 行；4 个 rewrite 与同名 snippet 内容完全一致；目标文件已无 blackmatrix7 404 链接。
+- QX 分流 list：逐行格式合法；新增域名均存在且唯一。
+- 12 个目标模块文件（Loon/Surge/Shadowrocket × Bilibili/Cainiao/Ximalaya/FirstClass 合集）：段结构完整；目标 [Rule]/URL Rewrite 规则存在；MITM 含所需显式主机；Shadowrocket 目标文件 URL Rewrite 均为社区验证的 `- reject...` 形式（无残留 `reject... header`）；Surge 目标文件 URL Rewrite 只使用官方支持的 `_ reject` 类型，Bilibili 开屏另有 `[Body Rewrite] http-response-jq`；Loon 目标 Rewrite 均用原生无占位符语法与 `reject-dict/reject`。
+- 语义回归（用 QX 规则正则匹配样例 URL）：
+  - Bilibili（QX 规则）：`splash/list|show|event/list2` 在 `app.bilibili.com` 与 `app.biliapi.net` 上首条命中 `jsonjq-response-body`；`advertise/home`、`advertising_position`、`v2/splash/brand/config(/page)` 在同一对域名上首条命中 `reject-dict`；`feed/index/story` 不被 `feed/index` 抢匹配、`tab/v2` 不被旧 `tab` 抢匹配。QX 与 Surge 的 jq 表达式相同，已用 jq 1.7 对 `{data:{max_time,min_interval,list:[..],show:[..],event_list:[..],splash_request_id}}` 测试：三个数组被清空，`max_time/min_interval/splash_request_id` 保留、完整 JSON 有效。
+  - 菜鸟：无后缀 `nbnetflow.ads`（cainiao.com/taobao.com）首条命中 `reject-dict`；`nbnetflow.ads.index.cn` 与 `guoguo.ads.click.reply.cn` 命中旧/新通用 `reject-200`。
+  - 喜马拉雅：adse、adse-v2、adse.wsa、adsehera、adbehavior、adbehavior.wsa、ad、open、upos-app、xdcs-collector 均命中 `reject`；正常 `mobile.ximalaya.com/discovery-feed/v1/mix` 仍走脚本。
+- 合计 1396 项断言（含 Loon/Surge/Shadowrocket 语法、Surge jq 实跑、QX 规则样例匹配），0 错误。
+
+### 9.3 脚本可达性（curl -L，2026-12-19）
+
+全部 HTTP 200：
+
+| 脚本 | 状态 |
+|---|---|
+| NobyDa Bili_Auto_Regions.js | 200 |
+| zqzess backup bilifj.js | 200 |
+| zqzess backup bilibili_plus.js | 200 |
+| app2smile bilibili-json.js | 200 |
+| ddgksf2013 ximalaya_json.js | 200 |
+| ddgksf2013 cainiao_json.js | 200 |
+| ddgksf2013 amdc.js | 200 |
+
+### 9.4 未做 / 使用注意
+
+- 仍未在真机 iOS + 最新版各 APP 上实测（无设备环境）。开屏广告有预缓存：更新规则后必须强杀 APP、清缓存或卸载重装后再测；首次冷启动若仍有已缓存素材，属预期，第二轮应消失。
+- Bilibili 的 QX `jsonjq` / Loon/Shadowrocket `reject-dict` / Surge `[Body Rewrite]` 方案均依赖 MITM 证书信任与 `hostname` 含 `app.bilibili.com`、`app.biliapi.net`；若 App 启用了证书固定（当前版本未发现），需改用官方/原厂方案。
+- Shadowrocket 的脚本行语法沿用项目原风格；若你的 Shadowrocket 版本对 `[Script]` 行解析有差异，请优先用原厂模块（fmz200/app2smile）验证，开屏的 `[URL Rewrite] - reject-dict` 与 `[Rule]` 域名拦截不依赖脚本。
+- 聚合广告 SDK 会换备用域名，域名拦截需持续观察日志补充；`gdt.qq.com` 后缀只覆盖腾讯广告域，不影响 `qq.com` 主域。
+
+- 2026-12-19 追加：查阅 Surge 官方手册（manual.nssurge.com/http/url-rewrite.html 与 http/body-rewrite.html）：Surge `[URL Rewrite]` 只有 header/302/307/reject 四类，Reject 模式占位符为 `_`；原项目 Surge 模块里机械转换的 `- reject-200`/`- reject-dict` 并不是合法 URL Rewrite 类型。已把 Surge 的 Bilibili/Cainiao/Ximalaya/FirstClass 四个目标模块的 URL Rewrite 统一修为 `_ reject`；Bilibili 开屏改用 Surge 官方 `[Body Rewrite] http-response-jq`（iOS 5.14+ / Mac 5.9+）。Loon 官方文档确认 `[Rewrite]` 原生支持 `reject-dict`（返回 200 `{}`），Loon Bilibili 已从 Surge 风格 `[URL Rewrite]` 改为 Loon 原生 `[Rewrite]`。

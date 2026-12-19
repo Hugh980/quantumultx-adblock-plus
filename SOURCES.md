@@ -82,3 +82,21 @@
 | Bilibili.qxrewrite / Bilibili.plugin / Bilibili.sgmodule | 同上（bilibili.qxrewrite / bilibili.plugin / bilibili.sgmodule） |
 | Zhihu.plugin / Zhihu.sgmodule | 同上（zhihu.plugin / zhihu.sgmodule）；Zhihu.qxrewrite 为其 Loon 版 [URL Rewrite]+[Script] 段的机械转换 |
 | Weibo.qxrewrite | 同上 MyAdBlock.qxrewrite 微博段摘录（脚本源 yichahucha/surge） |
+
+## 2026-12-19 开屏修复新增/更新的来源
+
+以下为本次修复实际抓取并核对过的现行开源来源（抓取时间 2026-12-19）：
+
+- **Bilibili**
+  - `zqzess/rule_for_quantumultX`：`QuantumultX/rewrite/bilibili.qxrewrite`（NobyDa 番剧脚本、原基础重写）；`js/backup/bilibili_plus.js`（可用的 bilibili_plus 备份，替代 404 的 blackmatrix7 链接）。
+  - `fmz200/wool_scripts`：`Surge/module/split/partB/bilibili.sgmodule`（2026-11-11）：`splash/(list|show|event/list2)`；feed/story/tab v2 的 jq 过滤思路。
+  - `ZJ-zhangcn/Stash-AdBlock`：`Stash/Bilibili.stoverride`（2026-12-19，version 1.6.0）：9.22.0 真机 / 9.24.0 IPA 证据；品牌开屏/广告接口 `advertise/home`、`advertising_position`、`v2/splash/brand/config(/page)`；`app.biliapi.net` 备用域；splash/show 返回 `data.show` 数组。
+  - `app2smile/rules`：`module/bilibili-qx.conf`、`js/bilibili-json.js`（feed/index、resource/show/tab/v2 的 JSON 过滤，HTTP 200）。
+- **喜马拉雅**
+  - `fmz200/wool_scripts`：`QuantumultX/rewrite/split/partX/Ximalaya.snippet` 与 `Surge/module/split/partX/Ximalaya.sgmodule`（2026-11-11）：9 条域名级 REJECT（adsehera、adse.wsa、adbehavior、adbehavior.wsa、ad、adse、adse-v2、open、upos-app）；显式 MITM 主机 `gslbali/search/searchwsa/mobile/mobilehera/mobwsa/m/mwsa`。
+  - `ZJ-zhangcn/Stash-AdBlock`、`zhihao12/qx-rules` 的喜马拉雅合并版用于交叉核对域名列表与 MITM 主机（live/livewsa 为双端补充）。
+- **菜鸟**
+  - `fmz200/wool_scripts`：`Surge/module/split/partC/CaiNiaoGuoGuo.sgmodule`（2026-11-11）：`guide-acs.m.taobao.com/...nbnetflow.ads - reject`、`cn-acs.m.cainiao.com` 多条 Map Local / 脚本入口；`Scripts/cainiao/cainiao.js`（HTTP 200）。
+  - `ZJ-zhangcn/Stash-AdBlock`：`Stash/CaiNiao.stoverride`、`plugins/CaiNiao.lpx`、`scripts/CaiNiao-response.js`（2026-12-18，version 2.0.0，移植自 githubdulong 2026-11-02 Loon 插件）：裸接口 `.../gw/mtop.cainiao.guoguo.nbnetflow.ads`（配置/开屏响应）、5 个现行 MTOP 网关主机（netflow-mtop / nbcps-mtop / cn-acs.m / e2e-mtop / longquan-mtop）。
+  - `ag-jin/AD`：`README.md` 与 `adblock-rules.conf`（2026-12 更新）：穿山甲集群必须逐条列 `.com`/`1.com`/`2.com`/`-b.com`（`DOMAIN-SUFFIX` 不支持通配符）；素材域 `pglstatp-toutiao.com` 与拉广告的 `api-access.pangolin-sdk-toutiao*.com` 区分。
+  - `deezertidal/shadowrocket-rules`：`modules/biliad.module` 等用于交叉验证 Shadowrocket URL Rewrite 的 `- reject-dict` / `- reject` 语法写法。

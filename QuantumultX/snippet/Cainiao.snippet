@@ -1,7 +1,11 @@
 # 菜鸟 去广告/净化 — FirstClass增量包 (基于 zqzess/rule_for_quantumultX 规范)
 # 来源: ddgksf2013/Rewrite AdBlock/CainiaoAds.conf
-# 说明: 首页推广/好物推荐/我的页面/底部角标；ddg版要求先卸载重装；含支付宝小程序内菜鸟的广告请求拦截
-# 抓取/整理日期: 2026-11-28
+# 说明: 首页推广/好物推荐/我的页面/底部角标/开屏；ddg版要求先卸载重装；含支付宝小程序内菜鸟的广告请求拦截
+# 抓取/整理日期: 2026-11-28；2026-12-19 修复开屏：
+#   - 原通用规则只匹配 nbnetflow.ads.* （带点），漏了现在开屏配置接口 nbnetflow.ads（无后缀）
+#   - 补 cainiao.com / taobao.com 网关的 nbnetflow.ads 裸接口 reject-dict
+#   - MITM 主机名显式列出 netflow-mtop/netflow-reply-mtop/nbcps-mtop/e2e-mtop/longquan-mtop 等现行网关
+#   - 聚合广告 SDK（穿山甲多集群 / 优量汇 GDT）域名级 REJECT 见 FirstClassAdBlock.list 与各客户端 [Rule]
 
 # > 菜鸟裹裹_amdc处理@ddgksf2013
 ^http:\/\/amdc\.m\.taobao\.com url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/amdc.js
@@ -13,6 +17,9 @@
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.nbpresentation\.protocol\.homepage\.get\.cn url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/cainiao_json.js
 # > 菜鸟裹裹_搜索框下方今日好物推荐@ddgksf2013
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.adkeyword url script-response-body https://raw.githubusercontent.com/ddgksf2013/Scripts/refs/heads/master/cainiao_json.js
+# > 菜鸟裹裹_开屏/配置裸接口(2026-12-19: 无后缀 nbnetflow.ads 旧规则漏匹配; ZJ-zhangcn 12-18 实测配置接口)
+^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads(?:\?|$) url reject-dict
+^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads(?:\?|$) url reject-dict
 # > 菜鸟裹裹_通用广告请求@ddgksf2013
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.(?!.*_home) url reject-200
 ^https?:\/\/[a-zA-Z0-9_.-]+\.cainiao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads\.mshow\.cn url reject-200
@@ -32,4 +39,4 @@
 # > 菜鸟裹裹_支付宝小程序_匿名选择@ddgksf2013
 ^https?:\/\/[a-zA-Z0-9_.-]+\.taobao\.com\/gw\/mtop\.cainiao\.nbmensa\.research\.researchservice\.consultmerge url reject-200
 
-hostname = *.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com
+hostname = *.cainiao.com, cn-acs.m.cainiao.com, netflow-mtop.cainiao.com, netflow-reply-mtop.cainiao.com, nbcps-mtop.cainiao.com, e2e-mtop.cainiao.com, longquan-mtop.cainiao.com, guide-acs.m.taobao.com, acs4miniapp-inner.m.taobao.com

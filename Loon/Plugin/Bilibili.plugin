@@ -1,32 +1,45 @@
+#!name=哔哩哔哩去广告
+#!desc=哔哩哔哩开屏/信息流/动态/直播去广告（2026-12-19 修复：补 app.bilibili.com MITM 与新版开屏接口；替换 404 脚本）
+#!author=zqzess + blackmatrix7 + fmz200 + app2smile + ZJ-zhangcn (2026-12-19 修复)
+#!homepage=https://github.com/Hugh980/quantumultx-adblock-plus
+
 [Rule]
 DOMAIN-SUFFIX,cm.bilibili.com,REJECT
 URL-REGEX,^https?:\/\/api\.bilibili\.com\/pgc\/season\/app\/related\/recommend\?,REJECT
 URL-REGEX,^https?:\/\/api\.bilibili\.com\/x\/v2\/dm\/ad,REJECT
 URL-REGEX,^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/Flash,REJECT
 
-[URL Rewrite]
-^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/Flash - reject
-^https?:\/\/api\.bilibili\.com\/pgc\/season\/app\/related\/recommend\? - reject
-^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/mix_uplist - reject
-^https?:\/\/api\.vc\.bilibili\.com\/search_svr\/v\d\/Search\/recommend_words - reject
-^https?:\/\/api\.vc\.bilibili\.com\/topic_svr\/v1\/topic_svr - reject
-
+[Rewrite]
+# ========== 开屏广告（9.22+/9.24 实测接口；reject-dict 返回 {}，App 判定无广告） ==========
+^https?:\/\/(app\.bilibili\.com|app\.biliapi\.net)\/x\/v2\/splash\/(list|show|event\/list2)(?:\?|$) reject-dict
+^https?:\/\/(app\.bilibili\.com|app\.biliapi\.net)\/(advertise\/home|advertising_position|v2\/splash\/brand\/config(\/page)?)(?:\?|$) reject-dict
+# 漫画去广告
+^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(Flash|ListFlash) reject-dict
+# 可能的一些推广(beta) / 小卡片广告 / 首页右上活动
+^https?:\/\/api\.bilibili\.com\/pgc\/season\/app\/related\/recommend\? reject-dict
+^https?:\/\/api\.bilibili\.com\/pgc\/season\/player\/cards reject-dict
+^https?:\/\/app\.bilibili\.com\/x\/resource\/top\/activity reject-dict
+# 动态/搜索/推荐词
+^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/mix_uplist reject-dict
+^https?:\/\/api\.vc\.bilibili\.com\/search_svr\/v\d\/Search\/recommend_words reject
+^https?:\/\/api\.vc\.bilibili\.com\/topic_svr\/v1\/topic_svr reject-dict
 
 [Script]
-# 哔哩哔哩番剧开启1080P+ （原NobyDa改写）
-#hostname=api.bilibili.com, app.bilibili.com,
-http-response ^https:\/\/ap(p|i)\.bilibili\.com\/((pgc\/player\/api\/playurl)|(x\/v2\/account\/myinfo\?)|(x\/v2\/account/mine\?)) script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilifj.js, requires-body=true, timeout=10,tag=哔哩哔哩番剧开启1080P+,enable=true
+# 哔哩哔哩番剧开启1080P+（原 NobyDa 改写；非去广告）
+http-response ^https:\/\/ap(p|i)\.bilibili\.com\/((pgc\/player\/api\/playurl)|(x\/v2\/account\/myinfo\?)|(x\/v2\/account\/mine\?)) script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilifj.js, requires-body=true, timeout=10, tag=哔哩哔哩番剧开启1080P+
 http-response ^https:\/\/ap(p|i)\.bili(bili|api)\.(com|net)\/(pgc\/view\/v\d\/app\/season|x\/v\d\/search\/defaultwords)\?access_key script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Bili_Auto_Regions.js, requires-body=true, tag=bili自动地区
 http-request ^https:\/\/ap(p|i)\.bili(bili|api)\.(com|net)\/x\/v\d\/search(\/type)?\?.+?%20(%E6%B8%AF|%E5%8F%B0|%E4%B8%AD)& script-path=https://raw.githubusercontent.com/NobyDa/Script/master/Surge/JS/Bili_Auto_Regions.js, requires-body=true, tag=bili自动地区(搜索)
 
-#blackmatrix7
-http-response ^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/dynamic_(history|new)\? requires-body=1,script-path=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js,tag=BiliBili_动态去广告
-http-response ^https?:\/\/api\.bilibili\.com\/pgc\/page\/bangumi requires-body=1,script-path=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js,tag=BiliBili_追番去广告
-http-response ^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom requires-body=1,script-path=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js,tag=BiliBili_直播去广告
-http-response ^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab requires-body=1,script-path=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js,tag=BiliBili_标签页处理
-http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine requires-body=1,script-path=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js,tag=BiliBili_我的页面处理
-http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\? requires-body=1,script-path=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js,tag=BiliBili_推荐去广告
-http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/list requires-body=1,script-path=https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/script/bilibili/bilibili_plus.js,tag=BiliBili_开屏去广告
+# app2smile JSON 脚本：推荐流 / tab v2（原 blackmatrix7 链接已 404）
+http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js, requires-body=true, tag=BiliBili_推荐去广告
+http-response ^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab\/v2(?:\?|$) script-path=https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js, requires-body=true, tag=BiliBili_标签页v2
+# zqzess 备份 bilibili_plus.js：动态 / 我的 / 旧版标签页 / 番剧 / 直播 / story
+http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story(?:\?|$) script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js, requires-body=true, tag=BiliBili_story去广告
+http-response ^https?:\/\/app\.bilibili\.com\/x\/resource\/show\/tab(?:\?|$) script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js, requires-body=true, tag=BiliBili_旧版标签页
+http-response ^https?:\/\/app\.bilibili\.com\/x\/v2\/account\/mine(?:\?|$) script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js, requires-body=true, tag=BiliBili_我的页面
+http-response ^https?:\/\/api\.vc\.bilibili\.com\/dynamic_svr\/v1\/dynamic_svr\/dynamic_(history|new)\? script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js, requires-body=true, tag=BiliBili_动态去广告
+http-response ^https?:\/\/api\.bilibili\.com\/pgc\/page\/bangumi script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js, requires-body=true, tag=BiliBili_追番去广告
+http-response ^https?:\/\/api\.live\.bilibili\.com\/xlive\/app-room\/v1\/index\/getInfoByRoom script-path=https://raw.githubusercontent.com/zqzess/rule_for_quantumultX/master/js/backup/bilibili_plus.js, requires-body=true, tag=BiliBili_直播去广告
 
 [MITM]
-hostname = api.bilibili.com,app.bilibili.com,api.live.bilibili.com,api.vc.bilibili.com,manga.bilibili.com,ap?.bilibili.com, ap?.biliapi.net
+hostname = app.bilibili.com, app.biliapi.net, api.bilibili.com, api.live.bilibili.com, api.vc.bilibili.com, manga.bilibili.com, grpc.biliapi.net, ap?.bilibili.com, ap?.biliapi.net
